@@ -14,8 +14,10 @@ def part2(data):
 
 def solve():
     if is_test_mode():
-        tests = load_tests({day})
-        return [part1(t) for t in tests], [part2(t) for t in tests]
+        p1 = format_test_results(1, part1, load_tests({day}, 1))
+        p2 = format_test_results(2, part2, load_tests({day}, 2))
+
+        return f"\\n{{p1}}\\n{{p2}}", None
     else: 
         data = load_input({day})
         return part1(data), part2(data)
@@ -54,6 +56,8 @@ def main(argv: list[str] | None = None) -> int:
         test_input_file.touch()
         print(f"Created {test_input_file}")
 
+    print(f"run `python scripts/add_test.py {args.day}` to add test cases if"
+          f"needed.")
     return 0
 
 if __name__ == "__main__":
