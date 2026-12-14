@@ -1,5 +1,6 @@
 import argparse
 import importlib
+import logging
 from pathlib import Path
 
 from utils.loader import set_test_mode, is_test_mode
@@ -7,6 +8,14 @@ from utils.loader import set_test_mode, is_test_mode
 BASE_DIR = Path(__file__).resolve().parent
 DAYS_DIR = Path(BASE_DIR, "days")
 
+def configure_logging(debug: bool) -> None:
+    """Configure logging settings."""
+    log_level = logging.DEBUG if debug else logging.INFO
+    logging.basicConfig(
+        level=log_level,
+        format="%(asctime)s - %(levelname)s - %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+    )
 
 def run_day(day: int) -> None:
     """Import days.dayXX and run its solve() function."""
@@ -49,8 +58,15 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Use test inputs (dayXX_test.txt) instead of real inputs.",
     )
+    parser.add_argument(
+        "-d",
+        "--debug",
+        action="store_true",
+        help="Enable debug log output.",
+            )
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    configure_logging(args.debug)
     set_test_mode(args.test)
 
     if args.day is None:

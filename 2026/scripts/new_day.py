@@ -4,13 +4,26 @@ import sys
 from pathlib import Path
 
 TEMPLATE = """\
-from utils.loader import is_test_mode, load_input, load_tests, to_lines, to_grid
+import logging
+
+from utils.loader import (
+    format_test_results,
+    is_test_mode,
+    load_input,
+    load_tests,
+    to_lines,
+    to_grid
+)
+
+log = logging.getLogger(__name__)
 
 def part1(data):
-    pass
+    log.debug(f"Part 1 input length: {len(data)}")
+    return
 
 def part2(data):
-    pass
+    log.debug(f"Part 2 input length: {len(data)}")
+    return
 
 def solve():
     if is_test_mode():

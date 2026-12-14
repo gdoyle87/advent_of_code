@@ -20,7 +20,7 @@ def load_input(day: int) -> str:
     """
     Load the raw input file as a single string.
     """
-    filename = f"day{day:02}_test.txt" if _use_test_input else f"day{day:02}.txt"
+    filename = f"day{day:02}.txt"
     path = Path(INPUT_DIR, filename)
     return path.read_text().rstrip("\n")
 
@@ -29,7 +29,7 @@ def load_tests(day: int, part: int) -> list[tuple[str, str]]:
     """
     Load test input blocks.
     """
-    path = Path(INPUT_DIR, f"day{day:02}_part{part}_tests.json")
+    path = Path(INPUT_DIR, f"day{day:02}_tests.json")
     if not path.exists():
         return []
 
@@ -37,7 +37,7 @@ def load_tests(day: int, part: int) -> list[tuple[str, str]]:
     test_cases: list[tuple[str,str]] = []
 
     for test in data.get(f"part{part}", []):
-        test_cases.append((test["text"], test["expected"]))
+        test_cases.append((test["input"], test["expected"]))
 
     return test_cases
 
