@@ -26,7 +26,7 @@ def solve():
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Create day solution and input files.")
-    parser.add_argument("day", type=int, help="Day number (1-25).")
+    parser.add_argument("day", type=int, help="Day number (1-12).")
 
     args = parser.parse_args()
 
