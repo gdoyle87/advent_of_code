@@ -1,4 +1,4 @@
-from utils.loader import load_lines
+from utils.loader import is_test_mode, load_input, load_tests, to_grid, to_lines
 
 def part1(data):
     print(f"Number of rows: {len(data)}")
@@ -45,5 +45,10 @@ def part2(data):
     pass
 
 def solve():
-    data = load_lines(3)
+    if is_test_mode():
+        tests = load_tests(3)
+        return [part1(t) for t in tests], [part2(t) for t in tests]
+    else: 
+        data = load_input(3)
+        return part1(data), part2(data)
     return part1(data), part2(data)
