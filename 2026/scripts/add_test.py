@@ -34,13 +34,13 @@ def load_existing(test_file: Path) -> dict[str, list[dict[str, str]]]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Build or append to inputs/dayXX_test.json."
+        description="Build or append to inputs/dayXX_tests.json."
     )
-    parser.add_argument("day", type=int, help="Day number (1-25).")
+    parser.add_argument("day", type=int, help="Day number (1-12).")
     args = parser.parse_args(argv)
 
     base_dir = Path(__file__).resolve().parents[1]
-    test_file = Path(base_dir, "inputs", f"day{args.day:02}_test.json")
+    test_file = Path(base_dir, "inputs", f"day{args.day:02}_tests.json")
     test_file.parent.mkdir(parents=True, exist_ok=True)
 
     data = load_existing(test_file)
