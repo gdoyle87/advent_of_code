@@ -8,13 +8,12 @@ BASE_DIR = Path(__file__).resolve().parent
 DAYS_DIR = Path(BASE_DIR, "days")
 
 
-def run_day(day: int, silent_missing: bool = False) -> None:
+def run_day(day: int) -> None:
     """Import days.dayXX and run its solve() function."""
     module_name = f"days.day{day:02}"
     module_path = Path(DAYS_DIR, f"day{day:02}.py")
     if not module_path.exists():
-        if not silent_missing:
-            print(f"Day {day} module not found at {module_path}!")
+        print(f"Day {day} module not found at {module_path}!")
         return
 
     mod = importlib.import_module(module_name)
@@ -31,8 +30,9 @@ def run_day(day: int, silent_missing: bool = False) -> None:
 
 def run_all_days() -> None:
     """Run all day modules sequentially."""
-    for day in range(1, 26):
-        run_day(day, silent_missing=True)
+    for path in sorted(DAYS_DIR.glob("day*.py")):
+        day_num = int(path.stem.removeprefix("day"))
+        run_day(day_num)
 
 
 def main(argv: list[str] | None = None) -> int:
