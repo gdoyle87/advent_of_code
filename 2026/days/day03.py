@@ -14,15 +14,17 @@ def part1(data):
         print(f"Row {row}: Tree indices: {tree_indices}")
         
         for i in range(len(tree_indices) - 1):
-            distance = tree_indices[i+1] - tree_indices[i]
-            print(f"Distance between tree at index {tree_indices[i]} and"
-                  f" tree at index {tree_indices[i+1]}: {distance}")
+            for j in range(i + 1, len(tree_indices)):
+                distance = tree_indices[j] - tree_indices[i]
+                print(f"Distance between tree at index {tree_indices[i]} and"
+                      f" tree at index {tree_indices[j]}: {distance}")
 
-            print(f"Row {row} + distance {distance} = {row + distance}, max_y = {max_y}")
-            if row + distance < max_y:
-                print("   Valid distance")
-            else:
-                print("   Invalid distance")
+                print(f"Row {row} + distance {distance} = {row + distance}, max_y = {max_y}")
+                if row + distance < max_y:
+                    print("   Valid distance")
+                else:
+                    print("   Invalid distance")
+
 
 
 
